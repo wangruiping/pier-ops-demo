@@ -1,0 +1,1269 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Seaglass H5 · synthetic service",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/v1/health": {
+            "get": {
+                "summary": "Health",
+                "operationId": "health_api_v1_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/options": {
+            "get": {
+                "summary": "Options",
+                "operationId": "options_api_v1_options_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions": {
+            "post": {
+                "summary": "Begin",
+                "operationId": "begin_api_v1_agent_sessions_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Start"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Begun"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}": {
+            "get": {
+                "summary": "Resume",
+                "operationId": "resume_api_v1_agent_sessions__sid__get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Withdraw",
+                "operationId": "withdraw_api_v1_agent_sessions__sid__delete",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Drop"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}/messages": {
+            "post": {
+                "summary": "Message",
+                "operationId": "message_api_v1_agent_sessions__sid__messages_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    },
+                    {
+                        "name": "if-match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "title": "If-Match"
+                        }
+                    },
+                    {
+                        "name": "idempotency-key",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Idempotency-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Say"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}/profile": {
+            "patch": {
+                "summary": "Update",
+                "operationId": "update_api_v1_agent_sessions__sid__profile_patch",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    },
+                    {
+                        "name": "if-match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "title": "If-Match"
+                        }
+                    },
+                    {
+                        "name": "idempotency-key",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Idempotency-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Edit"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}/handoff": {
+            "post": {
+                "summary": "Helpdesk",
+                "operationId": "helpdesk_api_v1_agent_sessions__sid__handoff_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    },
+                    {
+                        "name": "if-match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "title": "If-Match"
+                        }
+                    },
+                    {
+                        "name": "idempotency-key",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Idempotency-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Empty"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}/bookings": {
+            "post": {
+                "summary": "Reserve",
+                "operationId": "reserve_api_v1_agent_sessions__sid__bookings_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    },
+                    {
+                        "name": "if-match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "title": "If-Match"
+                        }
+                    },
+                    {
+                        "name": "idempotency-key",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Idempotency-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Reserve"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}/cancel": {
+            "post": {
+                "summary": "Cancel",
+                "operationId": "cancel_api_v1_agent_sessions__sid__cancel_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    },
+                    {
+                        "name": "if-match",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "title": "If-Match"
+                        }
+                    },
+                    {
+                        "name": "idempotency-key",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Idempotency-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Cancel"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{sid}/copy": {
+            "get": {
+                "summary": "Copy",
+                "operationId": "copy_api_v1_agent_sessions__sid__copy_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Sid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Answer": {
+                "properties": {
+                    "field": {
+                        "type": "string",
+                        "title": "Field"
+                    },
+                    "label": {
+                        "type": "string",
+                        "title": "Label"
+                    },
+                    "value": {
+                        "type": "string",
+                        "title": "Value"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "field",
+                    "label",
+                    "value"
+                ],
+                "title": "Answer"
+            },
+            "Begun": {
+                "properties": {
+                    "revision": {
+                        "type": "integer",
+                        "title": "Revision"
+                    },
+                    "candidate": {
+                        "$ref": "#/components/schemas/Candidate"
+                    },
+                    "booking": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Booking"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "reply": {
+                        "type": "string",
+                        "title": "Reply"
+                    },
+                    "quick_replies": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Quick Replies"
+                    },
+                    "progress": {
+                        "$ref": "#/components/schemas/Progress"
+                    },
+                    "actions": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Actions"
+                    },
+                    "history": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array",
+                        "title": "History"
+                    },
+                    "help_count": {
+                        "type": "integer",
+                        "title": "Help Count"
+                    },
+                    "stations": {
+                        "items": {
+                            "$ref": "#/components/schemas/Station"
+                        },
+                        "type": "array",
+                        "title": "Stations"
+                    },
+                    "session_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Session Id"
+                    },
+                    "session_token": {
+                        "type": "string",
+                        "title": "Session Token"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "revision",
+                    "candidate",
+                    "booking",
+                    "reply",
+                    "quick_replies",
+                    "progress",
+                    "actions",
+                    "history",
+                    "help_count",
+                    "stations",
+                    "session_id",
+                    "session_token"
+                ],
+                "title": "Begun"
+            },
+            "Booking": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "candidate_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Candidate Id"
+                    },
+                    "station_id": {
+                        "type": "string",
+                        "title": "Station Id"
+                    },
+                    "slot_start": {
+                        "type": "string",
+                        "title": "Slot Start"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "candidate_id",
+                    "station_id",
+                    "slot_start",
+                    "status"
+                ],
+                "title": "Booking"
+            },
+            "Cancel": {
+                "properties": {
+                    "booking_id": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "title": "Booking Id"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "booking_id"
+                ],
+                "title": "Cancel"
+            },
+            "Candidate": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "name_token": {
+                        "type": "string",
+                        "title": "Name Token"
+                    },
+                    "phone_token": {
+                        "type": "string",
+                        "title": "Phone Token"
+                    },
+                    "birth_ym": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Birth Ym"
+                    },
+                    "area_text": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Area Text"
+                    },
+                    "job_type": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "fulltime",
+                                    "parttime",
+                                    "undecided"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Job Type"
+                    },
+                    "has_ebike": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Has Ebike"
+                    },
+                    "start_text": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Start Text"
+                    },
+                    "experience_text": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Experience Text"
+                    },
+                    "health_cert": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "none",
+                                    "holding",
+                                    "processing",
+                                    "unknown"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Health Cert"
+                    },
+                    "source_channel": {
+                        "type": "string",
+                        "title": "Source Channel"
+                    },
+                    "station_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Station Id"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "new",
+                            "collecting",
+                            "complete",
+                            "booked",
+                            "interviewed",
+                            "hired",
+                            "rejected",
+                            "handoff"
+                        ],
+                        "title": "Status"
+                    },
+                    "consent_version": {
+                        "type": "string",
+                        "title": "Consent Version"
+                    },
+                    "consent_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Consent At"
+                    },
+                    "retention_until": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Retention Until"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "name_token",
+                    "phone_token",
+                    "birth_ym",
+                    "area_text",
+                    "job_type",
+                    "has_ebike",
+                    "start_text",
+                    "experience_text",
+                    "health_cert",
+                    "source_channel",
+                    "station_id",
+                    "status",
+                    "consent_version",
+                    "consent_at",
+                    "retention_until",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "Candidate"
+            },
+            "Drop": {
+                "properties": {
+                    "confirm": {
+                        "type": "boolean",
+                        "title": "Confirm"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "confirm"
+                ],
+                "title": "Drop"
+            },
+            "Edit": {
+                "properties": {
+                    "field": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "title": "Field"
+                    },
+                    "value": {
+                        "type": "string",
+                        "maxLength": 32,
+                        "title": "Value"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "field",
+                    "value"
+                ],
+                "title": "Edit"
+            },
+            "Empty": {
+                "properties": {},
+                "additionalProperties": false,
+                "type": "object",
+                "title": "Empty"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "Progress": {
+                "properties": {
+                    "done": {
+                        "type": "integer",
+                        "title": "Done"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    },
+                    "fields": {
+                        "items": {
+                            "$ref": "#/components/schemas/Answer"
+                        },
+                        "type": "array",
+                        "title": "Fields"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "done",
+                    "total",
+                    "fields"
+                ],
+                "title": "Progress"
+            },
+            "Reserve": {
+                "properties": {
+                    "station_id": {
+                        "type": "string",
+                        "maxLength": 10,
+                        "title": "Station Id"
+                    },
+                    "slot_start": {
+                        "type": "string",
+                        "maxLength": 48,
+                        "title": "Slot Start"
+                    },
+                    "replace_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 40
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Replace Id"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "station_id",
+                    "slot_start"
+                ],
+                "title": "Reserve"
+            },
+            "Say": {
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "maxLength": 48,
+                        "minLength": 1,
+                        "title": "Text"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "text"
+                ],
+                "title": "Say"
+            },
+            "Snapshot": {
+                "properties": {
+                    "revision": {
+                        "type": "integer",
+                        "title": "Revision"
+                    },
+                    "candidate": {
+                        "$ref": "#/components/schemas/Candidate"
+                    },
+                    "booking": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Booking"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "reply": {
+                        "type": "string",
+                        "title": "Reply"
+                    },
+                    "quick_replies": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Quick Replies"
+                    },
+                    "progress": {
+                        "$ref": "#/components/schemas/Progress"
+                    },
+                    "actions": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Actions"
+                    },
+                    "history": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array",
+                        "title": "History"
+                    },
+                    "help_count": {
+                        "type": "integer",
+                        "title": "Help Count"
+                    },
+                    "stations": {
+                        "items": {
+                            "$ref": "#/components/schemas/Station"
+                        },
+                        "type": "array",
+                        "title": "Stations"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "revision",
+                    "candidate",
+                    "booking",
+                    "reply",
+                    "quick_replies",
+                    "progress",
+                    "actions",
+                    "history",
+                    "help_count",
+                    "stations"
+                ],
+                "title": "Snapshot"
+            },
+            "Start": {
+                "properties": {
+                    "accepted": {
+                        "type": "boolean",
+                        "title": "Accepted"
+                    },
+                    "consent_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Consent At"
+                    },
+                    "consent_version": {
+                        "type": "string",
+                        "maxLength": 24,
+                        "title": "Consent Version"
+                    },
+                    "source_channel": {
+                        "type": "string",
+                        "maxLength": 16,
+                        "title": "Source Channel"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "accepted",
+                    "consent_at",
+                    "consent_version",
+                    "source_channel"
+                ],
+                "title": "Start"
+            },
+            "Station": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "lat": {
+                        "type": "number",
+                        "title": "Lat"
+                    },
+                    "lng": {
+                        "type": "number",
+                        "title": "Lng"
+                    },
+                    "open_quota": {
+                        "type": "integer",
+                        "title": "Open Quota"
+                    },
+                    "distance_km": {
+                        "type": "number",
+                        "title": "Distance Km"
+                    },
+                    "arrival": {
+                        "type": "string",
+                        "title": "Arrival"
+                    },
+                    "slots": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Slots"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "lat",
+                    "lng",
+                    "open_quota",
+                    "distance_km",
+                    "arrival",
+                    "slots"
+                ],
+                "title": "Station"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        },
+        "securitySchemes": {
+            "HTTPBearer": {
+                "type": "http",
+                "scheme": "bearer"
+            }
+        }
+    }
+}

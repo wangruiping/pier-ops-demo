@@ -1,0 +1,24 @@
+test_01_notice (__main__.Tests.test_01_notice) ... ok
+test_02_session (__main__.Tests.test_02_session) ... ok
+test_03_lost_receipt (__main__.Tests.test_03_lost_receipt) ... ok
+test_04_same_action_in_parallel (__main__.Tests.test_04_same_action_in_parallel) ... ok
+test_05_two_tabs (__main__.Tests.test_05_two_tabs) ... ok
+test_06_book_and_cancel (__main__.Tests.test_06_book_and_cancel) ... ok
+test_07_rights (__main__.Tests.test_07_rights) ... ok
+test_08_stop (__main__.Tests.test_08_stop) ... ok
+test_09_policies (__main__.Tests.test_09_policies) ... ok
+test_10_contract (__main__.Tests.test_10_contract) ... ok
+test_11_schema (__main__.Tests.test_11_schema) ... ok
+Ran 11 tests in 0.338s
+OK
+Bundled test environment, Chromium 159.0.8154.58
+Cold start 1047 ms, 57714 body bytes. Synthetic connection: 2 Mbit/s shared, +100 ms per fetch.
+PASS commit, dropped response, idempotent browser retry, one history row after reload
+PASS 375 100% decline / register / 7 fields / policy / booking / edit / handoff / cancel / withdraw
+Offline 10276 ms including observation. Progress 2 → queued → 3.
+PASS 390 100% decline / register / 7 fields / policy / booking / edit / handoff / cancel / withdraw
+PASS 414 100% decline / register / 7 fields / policy / booking / edit / handoff / cancel / withdraw
+PASS 375 150% decline / register / 7 fields / policy / booking / edit / handoff / cancel / withdraw
+PASS 390 150% decline / register / 7 fields / policy / booking / edit / handoff / cancel / withdraw
+PASS 414 150% decline / register / 7 fields / policy / booking / edit / handoff / cancel / withdraw
+PASS 6 viewport / text combinations; no external requests or page errors
