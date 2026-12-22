@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Pier · synthetic operations demo",
+    "title": "Pier | Interview desk • synthetic prototype",
     "version": "1.0.0"
   },
   "paths": {
@@ -17,20 +17,89 @@
                 "schema": {}
               }
             }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
           }
         }
       }
     },
     "/api/v1/demo/session": {
       "post": {
-        "summary": "Login",
-        "description": "Synthetic identity provider for the four local roles. Not a production login.",
-        "operationId": "login_api_v1_demo_session_post",
+        "summary": "Session",
+        "operationId": "session_api_v1_demo_session_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SignIn"
+                "$ref": "#/components/schemas/Login"
               }
             }
           },
@@ -41,16 +110,78 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
               }
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Unprocessable Entity",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
             }
@@ -58,347 +189,97 @@
         }
       }
     },
-    "/api/v1/options": {
-      "get": {
-        "summary": "Options",
-        "operationId": "options_api_v1_options_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/metrics": {
-      "get": {
-        "summary": "Dashboard",
-        "description": "Only fixed aggregate shapes. Dates represent entry cohorts, including later outcomes.",
-        "operationId": "dashboard_api_v1_metrics_get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "start_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date",
-              "default": "2026-10-01",
-              "title": "Start Date"
-            }
-          },
-          {
-            "name": "end_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date",
-              "default": "2026-10-28",
-              "title": "End Date"
-            }
-          },
-          {
-            "name": "city",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "City"
-            }
-          },
-          {
-            "name": "station",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Station"
-            }
-          },
-          {
-            "name": "channel",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Channel"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/metrics/export": {
-      "get": {
-        "summary": "Export Report",
-        "operationId": "export_report_api_v1_metrics_export_get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "start_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date",
-              "default": "2026-10-01",
-              "title": "Start Date"
-            }
-          },
-          {
-            "name": "end_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date",
-              "default": "2026-10-28",
-              "title": "End Date"
-            }
-          },
-          {
-            "name": "city",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "City"
-            }
-          },
-          {
-            "name": "station",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Station"
-            }
-          },
-          {
-            "name": "channel",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Channel"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/config": {
-      "get": {
-        "summary": "Config",
-        "operationId": "config_api_v1_config_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/agent/config": {
-      "get": {
-        "summary": "Download Config",
-        "operationId": "download_config_api_v1_agent_config_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/config/{version}/diff": {
-      "get": {
-        "summary": "Compare",
-        "operationId": "compare_api_v1_config__version__diff_get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "title": "Version"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/config/draft": {
+    "/api/v1/leads/import": {
       "post": {
-        "summary": "Create",
-        "operationId": "create_api_v1_config_draft_post",
+        "summary": "Push",
+        "operationId": "push_api_v1_leads_import_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Draft"
+                "$ref": "#/components/schemas/Upload"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "201": {
+          "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
               }
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Unprocessable Entity",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
                 }
               }
             }
@@ -411,11 +292,10 @@
         ]
       }
     },
-    "/api/v1/config/{version}/rollback": {
+    "/api/v1/leads/csv": {
       "post": {
-        "summary": "Rollback",
-        "description": "Create a reversal draft. Rollbacks must pass the same second-person review.",
-        "operationId": "rollback_api_v1_config__version__rollback_post",
+        "summary": "Upload",
+        "operationId": "upload_api_v1_leads_csv_post",
         "security": [
           {
             "HTTPBearer": []
@@ -423,83 +303,136 @@
         ],
         "parameters": [
           {
-            "name": "version",
-            "in": "path",
-            "required": true,
+            "name": "assignment",
+            "in": "query",
+            "required": false,
             "schema": {
-              "type": "integer",
-              "title": "Version"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
+              "enum": [
+                "station",
+                "area",
+                "round_robin"
+              ],
+              "type": "string",
+              "default": "round_robin",
+              "title": "Assignment"
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+          {
+            "name": "station_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "north",
+                "lake",
+                "west"
+              ],
+              "type": "string",
+              "default": "north",
+              "title": "Station Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/csv": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "title": "Rows"
               }
             }
           }
-        }
-      }
-    },
-    "/api/v1/config/{version}/review": {
-      "post": {
-        "summary": "Approve",
-        "operationId": "approve_api_v1_config__version__review_post",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "title": "Version"
-            }
-          }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ImportResult"
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         }
       }
     },
-    "/api/v1/config/{version}/publish": {
+    "/api/v1/leads/xlsx": {
       "post": {
-        "summary": "Publish",
-        "operationId": "publish_api_v1_config__version__publish_post",
+        "summary": "Excel",
+        "operationId": "excel_api_v1_leads_xlsx_post",
         "security": [
           {
             "HTTPBearer": []
@@ -507,47 +440,218 @@
         ],
         "parameters": [
           {
-            "name": "version",
-            "in": "path",
-            "required": true,
+            "name": "assignment",
+            "in": "query",
+            "required": false,
             "schema": {
-              "type": "integer",
-              "title": "Version"
+              "enum": [
+                "station",
+                "area",
+                "round_robin"
+              ],
+              "type": "string",
+              "default": "round_robin",
+              "title": "Assignment"
+            }
+          },
+          {
+            "name": "station_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "north",
+                "lake",
+                "west"
+              ],
+              "type": "string",
+              "default": "north",
+              "title": "Station Id"
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "title": "Rows"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ImportResult"
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         }
       }
     },
-    "/api/v1/audit": {
+    "/api/v1/candidates": {
       "get": {
-        "summary": "History",
-        "operationId": "history_api_v1_audit_get",
+        "summary": "Candidates",
+        "operationId": "candidates_api_v1_candidates_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Candidate"
+                  },
+                  "type": "array",
+                  "title": "Response Candidates Api V1 Candidates Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
               }
             }
           }
@@ -557,230 +661,2091 @@
             "HTTPBearer": []
           }
         ]
+      }
+    },
+    "/api/v1/candidates/{cid}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_v1_candidates__cid__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Cid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      },
+      "put": {
+        "summary": "Edit",
+        "operationId": "edit_api_v1_candidates__cid__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Cid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fields"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saved"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{cid}/transition": {
+      "post": {
+        "summary": "Change State",
+        "operationId": "change_state_api_v1_candidates__cid__transition_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Cid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changed"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/vault/detokenize": {
+      "post": {
+        "summary": "Show Number",
+        "operationId": "show_number_api_v1_vault_detokenize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Redacted"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reveal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/stations": {
+      "get": {
+        "summary": "Sites",
+        "operationId": "sites_api_v1_stations_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "north",
+                "lake",
+                "west"
+              ],
+              "type": "string",
+              "default": "north",
+              "title": "Origin"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Station"
+                  },
+                  "title": "Response Sites Api V1 Stations Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/stations/{sid}": {
+      "put": {
+        "summary": "Quota",
+        "operationId": "quota_api_v1_stations__sid__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "north",
+                "lake",
+                "west"
+              ],
+              "type": "string",
+              "title": "Sid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Cap"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quota"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/bookings": {
+      "get": {
+        "summary": "Schedule",
+        "operationId": "schedule_api_v1_bookings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Reservation"
+                  },
+                  "type": "array",
+                  "title": "Response Schedule Api V1 Bookings Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Book",
+        "operationId": "book_api_v1_bookings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Slot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reservation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{bid}/cancel": {
+      "post": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_v1_bookings__bid__cancel_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "bid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Bid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changed"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/events": {
+      "get": {
+        "summary": "Status",
+        "operationId": "status_api_v1_events_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Counters"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/demo/test-delivery": {
+      "post": {
+        "summary": "Demo Delivery",
+        "operationId": "demo_delivery_api_v1_demo_test_delivery_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fail_once",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Fail Once"
+            }
+          },
+          {
+            "name": "replay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Replay"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Force"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
       }
     }
   },
   "components": {
     "schemas": {
-      "Collect": {
+      "Availability": {
         "properties": {
-          "key": {
+          "slot_start": {
             "type": "string",
-            "title": "Key"
+            "format": "date-time",
+            "title": "Slot Start"
           },
-          "level": {
+          "places": {
+            "type": "integer",
+            "title": "Places"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "slot_start",
+          "places"
+        ],
+        "title": "Availability"
+      },
+      "Candidate": {
+        "properties": {
+          "start_text": {
             "type": "string",
             "enum": [
-              "L1",
-              "L2",
-              "L3"
+              "本周",
+              "下周",
+              "待确认"
             ],
-            "title": "Level"
+            "title": "Start Text"
           },
-          "required": {
-            "type": "boolean",
-            "title": "Required"
-          },
-          "model_visible": {
-            "type": "boolean",
-            "title": "Model Visible"
-          },
-          "retention_days": {
-            "type": "integer",
-            "maximum": 365.0,
-            "minimum": 1.0,
-            "title": "Retention Days"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "key",
-          "level",
-          "required",
-          "model_visible",
-          "retention_days"
-        ],
-        "title": "Collect"
-      },
-      "Config": {
-        "properties": {
-          "capacity": {
-            "type": "integer",
-            "maximum": 99999.0,
-            "minimum": 1.0,
-            "title": "Capacity"
-          },
-          "fields": {
-            "items": {
-              "$ref": "#/components/schemas/Collect"
-            },
-            "type": "array",
-            "title": "Fields"
-          },
-          "nodes": {
-            "items": {
-              "$ref": "#/components/schemas/Node"
-            },
-            "type": "array",
-            "title": "Nodes"
-          },
-          "policies": {
-            "items": {
-              "$ref": "#/components/schemas/Policy"
-            },
-            "type": "array",
-            "title": "Policies"
-          },
-          "stations": {
-            "items": {
-              "$ref": "#/components/schemas/Station"
-            },
-            "type": "array",
-            "title": "Stations"
-          },
-          "roles": {
-            "additionalProperties": {
-              "type": "string",
-              "enum": [
-                "editor",
-                "reviewer",
-                "admin",
-                "viewer"
-              ]
-            },
-            "type": "object",
-            "title": "Roles"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "capacity",
-          "fields",
-          "nodes",
-          "policies",
-          "stations",
-          "roles"
-        ],
-        "title": "Config"
-      },
-      "Draft": {
-        "properties": {
-          "base_id": {
-            "type": "integer",
-            "title": "Base Id"
-          },
-          "body": {
-            "$ref": "#/components/schemas/Config"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "base_id",
-          "body"
-        ],
-        "title": "Draft"
-      },
-      "HTTPValidationError": {
-        "properties": {
-          "detail": {
-            "items": {
-              "$ref": "#/components/schemas/ValidationError"
-            },
-            "type": "array",
-            "title": "Detail"
-          }
-        },
-        "type": "object",
-        "title": "HTTPValidationError"
-      },
-      "Node": {
-        "properties": {
-          "key": {
-            "type": "string",
-            "title": "Key"
-          },
-          "enabled": {
-            "type": "boolean",
-            "title": "Enabled"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "key",
-          "enabled"
-        ],
-        "title": "Node"
-      },
-      "Policy": {
-        "properties": {
-          "city": {
-            "type": "string",
-            "title": "City"
-          },
-          "version": {
-            "type": "string",
-            "pattern": "^[0-9A-Za-z._-]{1,30}$",
-            "title": "Version"
-          },
-          "body": {
-            "type": "string",
-            "maxLength": 3000,
-            "minLength": 1,
-            "title": "Body"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "city",
-          "version",
-          "body"
-        ],
-        "title": "Policy"
-      },
-      "SignIn": {
-        "properties": {
-          "actor": {
+          "job_type": {
             "type": "string",
             "enum": [
-              "maker",
-              "checker",
-              "lead",
-              "reader"
+              "fulltime",
+              "parttime",
+              "undecided"
             ],
-            "title": "Actor"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "actor"
-        ],
-        "title": "SignIn"
-      },
-      "Station": {
-        "properties": {
+            "title": "Job Type"
+          },
+          "has_ebike": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Has Ebike"
+          },
+          "health_cert": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "processing",
+              "holding",
+              "none"
+            ],
+            "title": "Health Cert"
+          },
+          "area_text": {
+            "type": "string",
+            "enum": [
+              "北堤街道",
+              "西岸街道",
+              "澄湖街道"
+            ],
+            "title": "Area Text"
+          },
+          "experience_text": {
+            "type": "string",
+            "enum": [
+              "无配送经历",
+              "一年以内",
+              "一年以上"
+            ],
+            "title": "Experience Text"
+          },
+          "birth_ym": {
+            "type": "string",
+            "pattern": "^19[89][0-9]-(0[1-9]|1[0-2])$|^2000-(0[1-9]|1[0-2])$",
+            "title": "Birth Ym"
+          },
           "id": {
             "type": "string",
+            "format": "uuid",
             "title": "Id"
           },
-          "city": {
+          "serial": {
+            "type": "integer",
+            "title": "Serial"
+          },
+          "name_token": {
             "type": "string",
-            "title": "City"
+            "title": "Name Token"
+          },
+          "phone_token": {
+            "type": "string",
+            "title": "Phone Token"
+          },
+          "source_channel": {
+            "type": "string",
+            "title": "Source Channel"
+          },
+          "station_id": {
+            "type": "string",
+            "enum": [
+              "north",
+              "lake",
+              "west"
+            ],
+            "title": "Station Id"
+          },
+          "assignee": {
+            "type": "string",
+            "title": "Assignee"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "collecting",
+              "complete",
+              "booked",
+              "interviewed",
+              "hired",
+              "rejected",
+              "handoff"
+            ],
+            "title": "Status"
+          },
+          "consent_version": {
+            "type": "string",
+            "title": "Consent Version"
+          },
+          "consent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Consent At"
+          },
+          "retention_until": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Retention Until"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
           },
           "name": {
             "type": "string",
             "title": "Name"
           },
+          "phone_mask": {
+            "type": "string",
+            "title": "Phone Mask"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "review_note": {
+            "type": "string",
+            "title": "Review Note"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_text",
+          "job_type",
+          "has_ebike",
+          "health_cert",
+          "area_text",
+          "experience_text",
+          "birth_ym",
+          "id",
+          "serial",
+          "name_token",
+          "phone_token",
+          "source_channel",
+          "station_id",
+          "assignee",
+          "status",
+          "consent_version",
+          "consent_at",
+          "retention_until",
+          "created_at",
+          "updated_at",
+          "name",
+          "phone_mask",
+          "intent",
+          "review_note",
+          "summary"
+        ],
+        "title": "Candidate"
+      },
+      "Cap": {
+        "properties": {
+          "capacity": {
+            "type": "integer",
+            "maximum": 140.0,
+            "minimum": 0.0,
+            "title": "Capacity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capacity"
+        ],
+        "title": "Cap"
+      },
+      "Change": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "collecting",
+              "complete",
+              "booked",
+              "interviewed",
+              "hired",
+              "rejected",
+              "handoff"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Reason",
+            "default": ""
+          },
+          "booking_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Booking Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "Change"
+      },
+      "Changed": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "Changed"
+      },
+      "Counters": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "sent": {
+            "type": "integer",
+            "title": "Sent"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "received": {
+            "type": "integer",
+            "title": "Received"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total",
+          "sent",
+          "attempts",
+          "received"
+        ],
+        "title": "Counters"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "integer",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "Fields": {
+        "properties": {
+          "start_text": {
+            "type": "string",
+            "enum": [
+              "本周",
+              "下周",
+              "待确认"
+            ],
+            "title": "Start Text"
+          },
+          "job_type": {
+            "type": "string",
+            "enum": [
+              "fulltime",
+              "parttime",
+              "undecided"
+            ],
+            "title": "Job Type"
+          },
+          "has_ebike": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Has Ebike"
+          },
+          "health_cert": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "processing",
+              "holding",
+              "none"
+            ],
+            "title": "Health Cert"
+          },
+          "area_text": {
+            "type": "string",
+            "enum": [
+              "北堤街道",
+              "西岸街道",
+              "澄湖街道"
+            ],
+            "title": "Area Text"
+          },
+          "experience_text": {
+            "type": "string",
+            "enum": [
+              "无配送经历",
+              "一年以内",
+              "一年以上"
+            ],
+            "title": "Experience Text"
+          },
+          "birth_ym": {
+            "type": "string",
+            "pattern": "^19[89][0-9]-(0[1-9]|1[0-2])$|^2000-(0[1-9]|1[0-2])$",
+            "title": "Birth Ym"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_text",
+          "job_type",
+          "has_ebike",
+          "health_cert",
+          "area_text",
+          "experience_text",
+          "birth_ym"
+        ],
+        "title": "Fields"
+      },
+      "ImportResult": {
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "title": "Rows"
+          },
+          "added": {
+            "type": "integer",
+            "title": "Added"
+          },
+          "duplicate": {
+            "type": "integer",
+            "title": "Duplicate"
+          },
+          "assignment": {
+            "type": "string",
+            "enum": [
+              "station",
+              "area",
+              "round_robin"
+            ],
+            "title": "Assignment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rows",
+          "added",
+          "duplicate",
+          "assignment"
+        ],
+        "title": "ImportResult"
+      },
+      "Login": {
+        "properties": {
+          "space": {
+            "type": "string",
+            "pattern": "^(demo|test_[0-9a-f]{12})$",
+            "title": "Space",
+            "default": "demo"
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "operator",
+              "manager",
+              "viewer"
+            ],
+            "title": "Actor",
+            "default": "operator"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Login"
+      },
+      "Profile": {
+        "properties": {
+          "start_text": {
+            "type": "string",
+            "enum": [
+              "本周",
+              "下周",
+              "待确认"
+            ],
+            "title": "Start Text"
+          },
+          "job_type": {
+            "type": "string",
+            "enum": [
+              "fulltime",
+              "parttime",
+              "undecided"
+            ],
+            "title": "Job Type"
+          },
+          "has_ebike": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Has Ebike"
+          },
+          "health_cert": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "processing",
+              "holding",
+              "none"
+            ],
+            "title": "Health Cert"
+          },
+          "area_text": {
+            "type": "string",
+            "enum": [
+              "北堤街道",
+              "西岸街道",
+              "澄湖街道"
+            ],
+            "title": "Area Text"
+          },
+          "experience_text": {
+            "type": "string",
+            "enum": [
+              "无配送经历",
+              "一年以内",
+              "一年以上"
+            ],
+            "title": "Experience Text"
+          },
+          "birth_ym": {
+            "type": "string",
+            "pattern": "^19[89][0-9]-(0[1-9]|1[0-2])$|^2000-(0[1-9]|1[0-2])$",
+            "title": "Birth Ym"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "serial": {
+            "type": "integer",
+            "title": "Serial"
+          },
+          "name_token": {
+            "type": "string",
+            "title": "Name Token"
+          },
+          "phone_token": {
+            "type": "string",
+            "title": "Phone Token"
+          },
+          "source_channel": {
+            "type": "string",
+            "title": "Source Channel"
+          },
+          "station_id": {
+            "type": "string",
+            "enum": [
+              "north",
+              "lake",
+              "west"
+            ],
+            "title": "Station Id"
+          },
+          "assignee": {
+            "type": "string",
+            "title": "Assignee"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "collecting",
+              "complete",
+              "booked",
+              "interviewed",
+              "hired",
+              "rejected",
+              "handoff"
+            ],
+            "title": "Status"
+          },
+          "consent_version": {
+            "type": "string",
+            "title": "Consent Version"
+          },
+          "consent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Consent At"
+          },
+          "retention_until": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Retention Until"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "phone_mask": {
+            "type": "string",
+            "title": "Phone Mask"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "review_note": {
+            "type": "string",
+            "title": "Review Note"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_text",
+          "job_type",
+          "has_ebike",
+          "health_cert",
+          "area_text",
+          "experience_text",
+          "birth_ym",
+          "id",
+          "serial",
+          "name_token",
+          "phone_token",
+          "source_channel",
+          "station_id",
+          "assignee",
+          "status",
+          "consent_version",
+          "consent_at",
+          "retention_until",
+          "created_at",
+          "updated_at",
+          "name",
+          "phone_mask",
+          "intent",
+          "review_note",
+          "summary",
+          "history"
+        ],
+        "title": "Profile"
+      },
+      "Quota": {
+        "properties": {
           "open_quota": {
             "type": "integer",
-            "maximum": 99999.0,
-            "minimum": 0.0,
             "title": "Open Quota"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "open_quota"
+        ],
+        "title": "Quota"
+      },
+      "Record": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "stamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Stamp"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "category",
+          "actor",
+          "stamp",
+          "details"
+        ],
+        "title": "Record"
+      },
+      "Redacted": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^tel_sim_[0-9]{4}$",
+            "title": "Token"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token",
+          "reason"
+        ],
+        "title": "Redacted"
+      },
+      "Reservation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "station_id": {
+            "type": "string",
+            "enum": [
+              "north",
+              "lake",
+              "west"
+            ],
+            "title": "Station Id"
+          },
+          "slot_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Slot Start"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "booked",
+              "cancelled",
+              "done",
+              "no_show"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "candidate_id",
+          "station_id",
+          "slot_start",
+          "status"
+        ],
+        "title": "Reservation"
+      },
+      "Reveal": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "display_once": {
+            "type": "boolean",
+            "title": "Display Once"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "display_once"
+        ],
+        "title": "Reveal"
+      },
+      "Saved": {
+        "properties": {
+          "saved": {
+            "type": "boolean",
+            "title": "Saved"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "saved"
+        ],
+        "title": "Saved"
+      },
+      "Session": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "watermark": {
+            "type": "string",
+            "title": "Watermark"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "access_token",
+          "watermark"
+        ],
+        "title": "Session"
+      },
+      "Slot": {
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "station_id": {
+            "type": "string",
+            "enum": [
+              "north",
+              "lake",
+              "west"
+            ],
+            "title": "Station Id"
+          },
+          "slot_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Slot Start"
+          },
+          "previous_booking": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Booking"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "station_id",
+          "slot_start"
+        ],
+        "title": "Slot"
+      },
+      "Station": {
+        "properties": {
+          "open_quota": {
+            "type": "integer",
+            "title": "Open Quota"
+          },
+          "id": {
+            "type": "string",
+            "enum": [
+              "north",
+              "lake",
+              "west"
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
           },
           "lat": {
             "type": "number",
@@ -789,52 +2754,75 @@
           "lng": {
             "type": "number",
             "title": "Lng"
+          },
+          "capacity": {
+            "type": "integer",
+            "title": "Capacity"
+          },
+          "distance_km": {
+            "type": "number",
+            "title": "Distance Km"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/Availability"
+            },
+            "type": "array",
+            "title": "Slots"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "id",
-          "city",
-          "name",
           "open_quota",
+          "id",
+          "name",
           "lat",
-          "lng"
+          "lng",
+          "capacity",
+          "distance_km",
+          "slots"
         ],
         "title": "Station"
       },
-      "ValidationError": {
+      "Upload": {
         "properties": {
-          "loc": {
+          "serials": {
             "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer"
-                }
-              ]
+              "type": "integer"
             },
             "type": "array",
-            "title": "Location"
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Serials"
           },
-          "msg": {
+          "assignment": {
             "type": "string",
-            "title": "Message"
+            "enum": [
+              "station",
+              "area",
+              "round_robin"
+            ],
+            "title": "Assignment",
+            "default": "round_robin"
           },
-          "type": {
+          "station_id": {
             "type": "string",
-            "title": "Error Type"
+            "enum": [
+              "north",
+              "lake",
+              "west"
+            ],
+            "title": "Station Id",
+            "default": "north"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
-          "loc",
-          "msg",
-          "type"
+          "serials"
         ],
-        "title": "ValidationError"
+        "title": "Upload"
       }
     },
     "securitySchemes": {

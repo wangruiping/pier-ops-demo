@@ -1,16 +1,21 @@
-test_01_seed (__main__.Demo.test_01_seed) ... ok
-test_02_sql (__main__.Demo.test_02_sql) ... ok
-test_03_allowlist (__main__.Demo.test_03_allowlist) ... ok
-test_04_invalid (__main__.Demo.test_04_invalid) ... ok
-test_05_watermark_and_audit (__main__.Demo.test_05_watermark_and_audit) ... ok
-test_06_validations (__main__.Demo.test_06_validations) ... ok
-test_07_review_rollback (__main__.Demo.test_07_review_rollback) ... ok
-test_08_openapi (__main__.Demo.test_08_openapi) ... ok
+test_01_import (__main__.Checks.test_01_import) ... Import 100 -> 90 unique, 10 duplicates, pool 30/30/30. Replay +0.
+ok
+test_02_all_pairs (__main__.Checks.test_02_all_pairs) ... 64 transitions checked, 15 allowed and 49 refused.
+ok
+test_03_parallel (__main__.Checks.test_03_parallel) ... 50 simultaneous attempts -> 5 booked, 45 conflicts. SQL remaining 0, reserved 5, unique winners 5.
+ok
+test_04_same_person_and_changes (__main__.Checks.test_04_same_person_and_changes) ... Repeat attempts 6 -> 1. Failed move preserved original. Successful move and cancellation restored quota.
+ok
+test_05_permissions_and_audit (__main__.Checks.test_05_permissions_and_audit) ... Mask, access control, rejection reason, field audit and cross-partition isolation passed.
+ok
+test_06_hooks (__main__.Checks.test_06_hooks) ... Signed loopback HTTP. One scheduled failure, two events, three tries, two effects after duplicate delivery.
+ok
+test_07_quotas_and_schemas (__main__.Checks.test_07_quotas_and_schemas) ... Quota reduction guard, manual completion and events passed. OpenAPI and field checks passed.
+ok
+test_08_sheet_fixture (__main__.Checks.test_08_sheet_fixture) ... XLSX subset: 100 -> 90 unique, rejected bad ZIP, unexpected columns and formulas.
+ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.391s
+Ran 8 tests in 1.578s
 
 OK
-Events: 35811 KPIs: {'entries': 7086, 'ai_rate': 92.18, 'completion_rate': 69.19, 'mean_ms': 1324.86, 'p95_ms': 2840, 'attendance_rate': 72.89, 'handoff_rate': 21.85, 'hired': 1111}
-Independent SQL matches 7 scopes × 8 numeric outputs.
-Aggregate-only response allowlist verified for 24 station/channel scopes.

@@ -4,14 +4,14 @@ services:
     environment:
       POSTGRES_DB: pier
       POSTGRES_USER: pier
-      POSTGRES_PASSWORD: ${PIER_DB_PASSWORD:-isolated-demo-only}
+      POSTGRES_PASSWORD: ${BOOKING_DB_PASSWORD:-isolated-demo-only}
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "pier", "-d", "pier"]
       interval: 3s
       timeout: 2s
       retries: 20
     volumes:
-      - pierdata:/var/lib/postgresql/data
+      - bookingdata:/var/lib/postgresql/data
     networks: [private]
   cache:
     image: valkey/valkey:8-alpine
@@ -23,9 +23,9 @@ services:
     networks: [private]
   portal:
     build: .
-    ports: ["127.0.0.1:${PIER_PORT:-8227}:8000"]
+    ports: ["127.0.0.1:${BOOKING_PORT:-8231}:8000"]
     environment:
-      PGPASSWORD: ${PIER_DB_PASSWORD:-isolated-demo-only}
+      PGPASSWORD: ${BOOKING_DB_PASSWORD:-isolated-demo-only}
       DEMO_MODE: "1"
     depends_on:
       db: {condition: service_healthy}
@@ -37,7 +37,7 @@ services:
       retries: 25
     networks: [private, edge]
 volumes:
-  pierdata:
+  bookingdata:
 networks:
   private:
     internal: true
