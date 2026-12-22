@@ -1,0 +1,1518 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "泊岸 · 对话契约实验室",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/v1/health": {
+            "get": {
+                "summary": "Health",
+                "operationId": "health_api_v1_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions": {
+            "post": {
+                "summary": "Create",
+                "operationId": "create_api_v1_agent_sessions_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/components/schemas/Start"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "title": "Options"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Credentials"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{session_id}/messages": {
+            "post": {
+                "summary": "Message",
+                "operationId": "message_api_v1_agent_sessions__session_id__messages_post",
+                "parameters": [
+                    {
+                        "name": "session_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Session Id"
+                        }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "",
+                            "title": "X-Session-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Message"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Reply"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/v1/demo/reviewer": {
+            "post": {
+                "summary": "Demo Reviewer",
+                "operationId": "demo_reviewer_api_v1_demo_reviewer_post",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/qc/daily": {
+            "get": {
+                "summary": "Daily",
+                "operationId": "daily_api_v1_agent_qc_daily_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "day",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Day"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Report"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/v1/agent/sessions/{session_id}/trace": {
+            "get": {
+                "summary": "Trace",
+                "operationId": "trace_api_v1_agent_sessions__session_id__trace_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "session_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Session Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/v1/vault/tokenize": {
+            "post": {
+                "summary": "Tokenize",
+                "operationId": "tokenize_api_v1_vault_tokenize_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BodyToken"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/vault/detokenize": {
+            "post": {
+                "summary": "Resolve",
+                "operationId": "resolve_api_v1_vault_detokenize_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resolve"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "BodyToken": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "phone",
+                            "name",
+                            "id",
+                            "card",
+                            "mail",
+                            "other"
+                        ],
+                        "title": "Type"
+                    },
+                    "value": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "title": "Value"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "type",
+                    "value"
+                ],
+                "title": "BodyToken"
+            },
+            "Candidate": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "name_token": {
+                        "type": "string",
+                        "title": "Name Token"
+                    },
+                    "phone_token": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phone Token"
+                    },
+                    "birth_ym": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "title": "Birth Ym"
+                    },
+                    "area_text": {
+                        "type": "string",
+                        "title": "Area Text"
+                    },
+                    "job_type": {
+                        "type": "string",
+                        "enum": [
+                            "parttime",
+                            "fulltime",
+                            "undecided"
+                        ],
+                        "title": "Job Type"
+                    },
+                    "has_ebike": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Has Ebike"
+                    },
+                    "start_text": {
+                        "type": "string",
+                        "title": "Start Text"
+                    },
+                    "experience_text": {
+                        "type": "string",
+                        "title": "Experience Text"
+                    },
+                    "health_cert": {
+                        "type": "string",
+                        "enum": [
+                            "none",
+                            "holding",
+                            "processing",
+                            "unknown"
+                        ],
+                        "title": "Health Cert",
+                        "default": "unknown"
+                    },
+                    "source_channel": {
+                        "type": "string",
+                        "title": "Source Channel"
+                    },
+                    "station_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Station Id"
+                    },
+                    "status": {
+                        "type": "string",
+                        "const": "complete",
+                        "title": "Status",
+                        "default": "complete"
+                    },
+                    "consent_version": {
+                        "type": "string",
+                        "title": "Consent Version"
+                    },
+                    "consent_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Consent At"
+                    },
+                    "retention_until": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Retention Until"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "name_token",
+                    "birth_ym",
+                    "area_text",
+                    "job_type",
+                    "has_ebike",
+                    "start_text",
+                    "experience_text",
+                    "source_channel",
+                    "consent_version",
+                    "consent_at",
+                    "retention_until",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "Candidate"
+            },
+            "Credentials": {
+                "properties": {
+                    "session_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Session Id"
+                    },
+                    "session_token": {
+                        "type": "string",
+                        "title": "Session Token"
+                    },
+                    "expires_in": {
+                        "type": "integer",
+                        "title": "Expires In"
+                    },
+                    "reply": {
+                        "type": "string",
+                        "title": "Reply"
+                    },
+                    "quick_replies": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Quick Replies"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "session_id",
+                    "session_token",
+                    "expires_in",
+                    "reply",
+                    "quick_replies"
+                ],
+                "title": "Credentials"
+            },
+            "Error": {
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "title": "Code"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "code",
+                    "message"
+                ],
+                "title": "Error"
+            },
+            "Message": {
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "title": "Text"
+                    },
+                    "request_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Request Id"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "text"
+                ],
+                "title": "Message"
+            },
+            "Progress": {
+                "properties": {
+                    "done": {
+                        "type": "integer",
+                        "title": "Done"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total",
+                        "default": 7
+                    },
+                    "fields": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Fields"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "done",
+                    "fields"
+                ],
+                "title": "Progress"
+            },
+            "Reference": {
+                "properties": {
+                    "city": {
+                        "type": "string",
+                        "title": "City"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "title": "Version"
+                    },
+                    "source": {
+                        "type": "string",
+                        "title": "Source"
+                    },
+                    "topic": {
+                        "type": "string",
+                        "title": "Topic"
+                    },
+                    "similarity": {
+                        "type": "number",
+                        "title": "Similarity"
+                    },
+                    "score": {
+                        "type": "number",
+                        "title": "Score"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "city",
+                    "version",
+                    "source",
+                    "topic",
+                    "similarity",
+                    "score"
+                ],
+                "title": "Reference"
+            },
+            "Reply": {
+                "properties": {
+                    "reply": {
+                        "type": "string",
+                        "title": "Reply"
+                    },
+                    "quick_replies": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Quick Replies"
+                    },
+                    "progress": {
+                        "$ref": "#/components/schemas/Progress"
+                    },
+                    "actions": {
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "show_stations",
+                                "booking_confirmed",
+                                "handoff",
+                                "end_minor"
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Actions"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "primary",
+                            "backup",
+                            "form",
+                            "local"
+                        ],
+                        "title": "Mode",
+                        "default": "local"
+                    },
+                    "reference": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Reference"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "stations": {
+                        "items": {
+                            "$ref": "#/components/schemas/Station"
+                        },
+                        "type": "array",
+                        "title": "Stations",
+                        "default": []
+                    },
+                    "candidate": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Candidate"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "next_field": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Field"
+                    },
+                    "tag": {
+                        "type": "string",
+                        "title": "Tag"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "reply",
+                    "quick_replies",
+                    "progress",
+                    "actions",
+                    "tag"
+                ],
+                "title": "Reply"
+            },
+            "Report": {
+                "properties": {
+                    "day": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Day"
+                    },
+                    "turns": {
+                        "type": "integer",
+                        "title": "Turns"
+                    },
+                    "dialogues": {
+                        "type": "integer",
+                        "title": "Dialogues"
+                    },
+                    "markers": {
+                        "type": "integer",
+                        "title": "Markers"
+                    },
+                    "by_tag": {
+                        "additionalProperties": {
+                            "type": "integer"
+                        },
+                        "type": "object",
+                        "title": "By Tag"
+                    },
+                    "calls": {
+                        "type": "integer",
+                        "title": "Calls"
+                    },
+                    "tokens_reported": {
+                        "type": "integer",
+                        "title": "Tokens Reported"
+                    },
+                    "timed_out": {
+                        "type": "integer",
+                        "title": "Timed Out"
+                    },
+                    "median_ms": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Median Ms"
+                    },
+                    "sample": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array",
+                        "title": "Sample"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "day",
+                    "turns",
+                    "dialogues",
+                    "markers",
+                    "by_tag",
+                    "calls",
+                    "tokens_reported",
+                    "timed_out",
+                    "median_ms",
+                    "sample"
+                ],
+                "title": "Report"
+            },
+            "Resolve": {
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "pattern": "^sim_name_[a-f0-9]{32}$",
+                        "title": "Token"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "enum": [
+                            "核对模拟称呼",
+                            "验证演示接口"
+                        ],
+                        "title": "Reason"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "token",
+                    "reason"
+                ],
+                "title": "Resolve"
+            },
+            "Start": {
+                "properties": {
+                    "city": {
+                        "type": "string",
+                        "enum": [
+                            "澄湾",
+                            "岚屿"
+                        ],
+                        "title": "City",
+                        "default": "澄湾"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "enum": [
+                            1,
+                            2
+                        ],
+                        "title": "Version",
+                        "default": 2
+                    },
+                    "source_channel": {
+                        "type": "string",
+                        "enum": [
+                            "demo",
+                            "poster",
+                            "invite"
+                        ],
+                        "title": "Source Channel",
+                        "default": "demo"
+                    },
+                    "consent_version": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "const": "demo-v1"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Consent Version"
+                    },
+                    "fault": {
+                        "type": "string",
+                        "enum": [
+                            "none",
+                            "timeout",
+                            "primary_down",
+                            "both_down",
+                            "bad_output"
+                        ],
+                        "title": "Fault",
+                        "default": "none"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "title": "Start"
+            },
+            "Station": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "distance_km": {
+                        "type": "number",
+                        "title": "Distance Km"
+                    },
+                    "open_quota": {
+                        "type": "integer",
+                        "title": "Open Quota"
+                    },
+                    "slots": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Slots"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "distance_km",
+                    "open_quota",
+                    "slots"
+                ],
+                "title": "Station"
+            }
+        },
+        "securitySchemes": {
+            "HTTPBearer": {
+                "type": "http",
+                "scheme": "bearer"
+            }
+        }
+    }
+}

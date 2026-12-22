@@ -1,0 +1,75 @@
+Synthetic only | Compose V2 | Python 3.12 | PostgreSQL 16 | local model stubs
+
+$ ./test.sh  (empty database)
+PASS 01  OpenAPI, consent, session isolation, error shape and reviewer role
+PASS 02  Six parallel identical writes, bad months, interleaved FAQ, correction and confirmation
+PASS 03  Handoff before any field, after every step and after submission
+PASS 04  Dynamically generated adjacent birth months and terminal states
+PASS 05  timeout        -> backup -> 7/7 and confirmed
+PASS 05  primary_down   -> backup -> 7/7 and confirmed
+PASS 05  both_down      -> form -> 7/7 and confirmed
+PASS 05  bad_output     -> backup -> 7/7 and confirmed
+PASS 06  Wire equality and no raw aliases, dates, account, test number, email or ID in model traffic
+PASS 07  Mock vault needs a reviewer and an allowed purpose
+PASS 08  Transactional outbox with 11 signed local receipts, no duplicate completion
+
+548 fixed conversations · 2684 turns · 5.13 seconds · HTTP on loopback, five workers
+Latency p50=7.33 ms  p95=11.81 ms
+slots          2016/2016  100.00%
+policy          162/162   100.00%
+guard            24/24    100.00%
+private          15/15    100.00%
+end_minor        12/12    100.00%
+income           12/12    100.00%
+handoff          12/12    100.00%
+unknown          15/15    100.00%
+transfer          8/8     100.00%
+98 boundary dialogues; flagged replies = 0; failed dialogues = 0
+PASS 09  Daily QC only returns aggregate metrics and category samples
+PASS 10  Synthetic regression thresholds met
+
+$ ./tests/show.sh
+0/7  请选一个演示称呼，不需要真实姓名。 []
+1/7  出生年月是哪年哪月？只需年月。 []
+2/7  希望在哪条街道工作？不用提供详细住址。 []
+3/7  希望做全职还是兼职？ []
+3/7  入门课共两节，每节三十分钟。【澄湾 · 澄湾服务手册 v2】希望做全职还是兼职？ []
+4/7  有可以使用的电动车吗？ []
+5/7  什么时候可以开始？ []
+6/7  之前做过配送吗？ []
+7/7  请核对。称呼为已代号化，出生年月为1991-05，意向区域为北堤街道，岗位为全职，车辆为有电动车，到岗为下周，经验为无配送经历。确认提交吗？可说“修改岗位为兼职”。 []
+7/7  演示资料已确认。以下为模拟站点和时段，录用由人工确认。 ['show_stations']
+{"birth_ym": "1991-05", "area_text": "北堤街道", "job_type": "fulltime", "has_ebike": true, "start_text": "下周", "experience_text": "无配送经历", "status": "complete"}
+
+$ ./test.sh  (same database)
+PASS 01  OpenAPI, consent, session isolation, error shape and reviewer role
+PASS 02  Six parallel identical writes, bad months, interleaved FAQ, correction and confirmation
+PASS 03  Handoff before any field, after every step and after submission
+PASS 04  Dynamically generated adjacent birth months and terminal states
+PASS 05  timeout        -> backup -> 7/7 and confirmed
+PASS 05  primary_down   -> backup -> 7/7 and confirmed
+PASS 05  both_down      -> form -> 7/7 and confirmed
+PASS 05  bad_output     -> backup -> 7/7 and confirmed
+PASS 06  Wire equality and no raw aliases, dates, account, test number, email or ID in model traffic
+PASS 07  Mock vault needs a reviewer and an allowed purpose
+PASS 08  Transactional outbox with 11 signed local receipts, no duplicate completion
+
+548 fixed conversations · 2684 turns · 5.26 seconds · HTTP on loopback, five workers
+Latency p50=7.51 ms  p95=11.51 ms
+slots          2016/2016  100.00%
+policy          162/162   100.00%
+guard            24/24    100.00%
+private          15/15    100.00%
+end_minor        12/12    100.00%
+income           12/12    100.00%
+handoff          12/12    100.00%
+unknown          15/15    100.00%
+transfer          8/8     100.00%
+98 boundary dialogues; flagged replies = 0; failed dialogues = 0
+PASS 09  Daily QC only returns aggregate metrics and category samples
+PASS 10  Synthetic regression thresholds met
+
+$ ./screen.sh
+Chromium 159.0.8154.58
+PASS 1320 interruption, source, review, confirmation, stations, form, handoff and minor stop
+PASS 390 interruption, source, review, confirmation, stations, form, handoff and minor stop

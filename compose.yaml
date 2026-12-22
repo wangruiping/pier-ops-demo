@@ -1,0 +1,51 @@
+name: pier-intake
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: sample
+      POSTGRES_USER: sample
+      POSTGRES_PASSWORD: ${INTAKE_DB_PASSWORD:-local-samples-only}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sample", "-d", "sample"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - intakedata:/var/lib/postgresql/data
+    networks: [private]
+  cache:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "valkey-cli","ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    networks: [private]
+  agent:
+    build: .
+    ports: ["127.0.0.1:${INTAKE_PORT:-8277}:8000"]
+    environment:
+      PGPASSWORD: ${INTAKE_DB_PASSWORD:-local-samples-only}
+      DEMO_MODE: "1"
+      PRIMARY_URL: ${PRIMARY_URL:-http://127.0.0.1:8000/local/primary/v1}
+      PRIMARY_MODEL: ${PRIMARY_MODEL:-intake-stub-a}
+      BACKUP_URL: ${BACKUP_URL:-http://127.0.0.1:8000/local/backup/v1}
+      BACKUP_MODEL: ${BACKUP_MODEL:-intake-stub-b}
+      TIMEOUT_MS: ${TIMEOUT_MS:-450}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+    networks: [private, appport]
+volumes:
+  intakedata:
+networks:
+  private:
+    internal: true
+  appport: {}

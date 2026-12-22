@@ -1,0 +1,9 @@
+{
+  "name": "intake-browser-checks",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

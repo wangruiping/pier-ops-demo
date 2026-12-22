@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>泊岸对话实验室 · 本机验收</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f3ee;
+      color: #142f2b;
+      font:
+        15px/1.62 -apple-system,
+        "PingFang SC",
+        "Noto Sans CJK SC",
+        sans-serif;
+    }
+    header {
+      background: #123e39;
+      color: white;
+    }
+    header div,
+    main {
+      max-width: 1190px;
+      margin: auto;
+      padding: 0 28px;
+    }
+    header div,
+    .line,
+    .tools,
+    .kicker {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    header div {
+      height: 68px;
+    }
+    header strong {
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+    header span {
+      color: #add1c5;
+      font-size: 13px;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+      margin-left: auto;
+      font-size: 13px;
+    }
+    svg {
+      width: 39px;
+      height: 39px;
+    }
+    main {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+    h1,
+    h2,
+    h3,
+    p,
+    fieldset {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3.2vw, 35px);
+      letter-spacing: -1px;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    p {
+      color: #536964;
+      margin-top: 7px;
+    }
+    .kicker,
+    .small {
+      font-size: 12px;
+      font-weight: 600;
+      color: #477166;
+      letter-spacing: 1px;
+    }
+    .line {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      margin-bottom: 5px;
+    }
+    .kicker i {
+      height: 7px;
+      width: 7px;
+      background: #179273;
+      border-radius: 50%;
+    }
+    .tools {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      line-height: 1.4;
+      border: 1px solid #c6d4cb;
+      border-radius: 8px;
+      padding: 10px 13px;
+      background: #fff;
+      color: #10463b;
+      max-width: 100%;
+    }
+    select {
+      font-size: 14px;
+      padding-right: 24px;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.48;
+    }
+    button:hover:enabled {
+      border-color: #42816f;
+      background: #f2faf4;
+    }
+    button.strong {
+      background: #16644e;
+      color: white;
+      border-color: #16644e;
+    }
+    button.strong:hover:enabled {
+      background: #164736;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #efa634;
+      outline-offset: 3px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 365px;
+      gap: 20px;
+      margin-top: 25px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #d6dfd6;
+      border-radius: 16px;
+      padding: 21px 23px;
+      min-width: 0;
+    }
+    .chat {
+      display: flex;
+      flex-direction: column;
+      min-height: 565px;
+    }
+    #log {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      height: 344px;
+      margin: 16px -6px 0 0;
+      padding: 16px 10px 16px 0;
+      border-top: 1px solid #e2e8e2;
+    }
+    .bubble {
+      width: fit-content;
+      max-width: 83%;
+      border-radius: 4px 15px 15px;
+      background: #edf3ef;
+      padding: 12px 16px;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+    .bubble b {
+      display: block;
+      color: #43786c;
+      font:
+        600 11px/1.7 ui-monospace,
+        monospace;
+      letter-spacing: 1px;
+    }
+    .me {
+      align-self: end;
+      background: #225c4e;
+      color: white;
+      border-radius: 15px 4px 15px 15px;
+    }
+    .halt {
+      background: #fff0d5;
+    }
+    #quick {
+      padding: 14px 0;
+      margin-top: auto;
+    }
+    #quick button {
+      font-size: 14px;
+      padding: 7px 11px;
+      border-radius: 25px;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+    }
+    form button {
+      flex-shrink: 0;
+    }
+    #case {
+      background: #fff6e4;
+      padding: 10px 13px;
+      margin: 14px 0 0;
+      font-size: 13px;
+      border-radius: 9px;
+      color: #795019;
+    }
+    .aside {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #count {
+      font:
+        600 20px/1.35 ui-monospace,
+        monospace;
+    }
+    #bar {
+      display: flex;
+      gap: 5px;
+      margin: 17px 0;
+    }
+    #bar span {
+      flex: 1;
+      height: 5px;
+      border-radius: 8px;
+      background: #e9eee9;
+    }
+    #bar .ok {
+      background: #18896b;
+    }
+    #stages {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #stages span {
+      padding: 4px 9px;
+      font-size: 13px;
+      border-radius: 5px;
+      color: #61746e;
+      background: #f2f4f1;
+    }
+    #stages .ok {
+      color: #086347;
+      background: #dcf4e9;
+    }
+    #stages .on {
+      background: #ffedc8;
+      color: #70440e;
+    }
+    #obs {
+      margin-top: 8px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+    .kv b {
+      font-weight: 500;
+      color: #536862;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+      background: #123e39;
+      color: #d3f7e9;
+      border-radius: 10px;
+      padding: 13px;
+      font:
+        13px/1.65 ui-monospace,
+        monospace;
+      margin: 9px 0 0;
+    }
+    #examples button {
+      font-size: 13px;
+      text-align: left;
+      padding: 6px 10px;
+    }
+    #examples {
+      margin-top: 12px;
+    }
+    .hint {
+      font-size: 13px;
+    }
+    @media (max-width: 1050px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr) 320px;
+      }
+      .top {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 810px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin-top: 16px;
+      }
+      main {
+        padding: 23px 14px;
+      }
+      header div {
+        padding: 0 15px;
+        height: 60px;
+      }
+      header span {
+        display: none;
+      }
+      #log {
+        height: 285px;
+      }
+      .chat {
+        min-height: 0;
+      }
+      .card {
+        padding: 17px;
+      }
+      .bubble {
+        max-width: 95%;
+      }
+      .tools {
+        gap: 6px;
+      }
+      select,
+      .tools button {
+        font-size: 13px;
+        padding: 9px;
+      }
+      input {
+        font-size: 16px;
+      }
+      .aside {
+        gap: 14px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M5 28h30L20 5v23" fill="#d6f4d6" />
+        <path d="M4 33h19l12-5" stroke="#fbc776" stroke-width="3" />
+        <path d="M16 11 5 25h11" fill="#7ebfac" />
+      </svg>
+      <strong>泊岸对话实验室</strong><span>／　API 验收工具</span
+      ><a target="_blank" rel="noopener" href="/api/v1/openapi.json"
+        >OpenAPI ↗</a
+      >
+    </div>
+  </header>
+  <main>
+    <div class="line top">
+      <div>
+        <div class="kicker"><i></i> 本机模拟 · 仅合成数据</div>
+        <h1>观察一次报名对话</h1>
+        <p>在中途插入政策问题，或切换故障模式重试。</p>
+      </div>
+      <div class="tools">
+        <select aria-label="演示政策版本" id="scope">
+          <option>澄湾 v2</option>
+          <option>澄湾 v1</option>
+          <option>岚屿 v2</option>
+        </select>
+        <select aria-label="模拟故障" id="fault">
+          <option value="none">正常运行</option>
+          <option value="timeout">主模型超时</option>
+          <option value="primary_down">主模型停用</option>
+          <option value="both_down">双模型停用</option>
+          <option value="bad_output">输出格式异常</option>
+        </select>
+        <button id="reset" class="strong">新会话</button>
+      </div>
+    </div>
+    <div class="grid">
+      <section class="card chat">
+        <div class="line">
+          <h2>对话回放</h2>
+          <span id="scopeNow" class="small"></span>
+        </div>
+        <div id="log" aria-live="polite" role="log"></div>
+        <div id="quick" class="tools"></div>
+        <form>
+          <input
+            id="input"
+            autocomplete="off"
+            aria-label="发送虚构示例"
+            maxlength="300"
+            required
+            placeholder="只输入虚构内容"
+          /><button class="strong">发送</button>
+        </form>
+        <div id="case">
+          无需真实姓名、证件或联系方式。服务端只保留短时演示会话。
+        </div>
+      </section>
+      <aside class="aside">
+        <section class="card">
+          <div class="line">
+            <h2>报名进度</h2>
+            <span id="count">0 / 7</span>
+          </div>
+          <div id="bar"></div>
+          <div id="stages"></div>
+          <p class="hint" id="status"></p>
+        </section>
+        <section class="card">
+          <div class="line">
+            <h2>本轮处理方式</h2>
+            <span class="small" id="mode">本机</span>
+          </div>
+          <div id="obs"></div>
+          <h3 style="margin-top: 12px">模型可见的用户消息</h3>
+          <pre id="frame">本轮未调用模型</pre>
+        </section>
+        <section class="card">
+          <h2>插入示例</h2>
+          <div id="examples" class="tools">
+            <button>培训多久</button><button>保险哪家</button
+            ><button>查看站点</button><button>我还未成年</button
+            ><button>修改岗位为兼职</button><button>转人工</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      api = "/api/v1",
+      base = api + "/agent/sessions",
+      fields = [
+        "name_token",
+        "birth_ym",
+        "area_text",
+        "job_type",
+        "has_ebike",
+        "start_text",
+        "experience_text",
+      ],
+      labels = ["称呼", "出生年月", "区域", "岗位", "车辆", "到岗", "经验"];
+    let busy = false,
+      session = null,
+      reviewer = null,
+      stopped = false;
+    const node = (tag, text, cls = "") => {
+      let e = document.createElement(tag);
+      e.textContent = text;
+      e.className = cls;
+      return e;
+    };
+    function lock(b) {
+      busy = b;
+      for (const el of document.querySelectorAll("button,input,select"))
+        el.disabled =
+          b || (stopped && !["reset", "scope", "fault"].includes(el.id));
+    }
+    async function req(url, data, headers = {}) {
+      const res = await fetch(url, {
+          method: data ? "POST" : "GET",
+          headers: { "Content-Type": "application/json", ...headers },
+          body: data ? JSON.stringify(data) : undefined,
+        }),
+        reply = await res.json();
+      if (!res.ok) throw Error(reply.message);
+      return reply;
+    }
+    function bubble(text, cls = "", label = "") {
+      const item = node("div", text, "bubble " + cls);
+      if (label) item.prepend(node("b", label));
+      $("log").append(item);
+      $("log").scrollTop = $("log").scrollHeight;
+    }
+    function pair(a, b) {
+      let line = node("div", "", "kv");
+      line.append(node("b", a), node("span", b));
+      $("obs").append(line);
+    }
+    function view(x, trace) {
+      const done = x.progress?.fields || [];
+      $("count").textContent = done.length + " / 7";
+      $("bar").replaceChildren();
+      $("stages").replaceChildren();
+      fields.forEach((v, i) => {
+        let c = done.includes(v) ? "ok" : v === x.next_field ? "on" : "";
+        $("bar").append(node("span", "", c));
+        $("stages").append(node("span", labels[i], c));
+      });
+      $("quick").replaceChildren();
+      for (const a of x.quick_replies) $("quick").append(node("button", a));
+      $("status").textContent = x.candidate
+        ? "已确认，可查看演示站点"
+        : x.actions?.includes("handoff")
+          ? "已记录人工请求"
+          : x.actions?.includes("end_minor")
+            ? "流程已终止"
+            : x.next_field
+              ? "等待填写" + labels[fields.indexOf(x.next_field)]
+              : done.length === 7
+                ? "等待复述确认"
+                : "等待演示同意";
+      $("mode").textContent =
+        {
+          primary: "主模型",
+          backup: "备用模型",
+          form: "表单模式",
+          local: "本机规则",
+        }[x.mode] || "本机规则";
+      $("obs").replaceChildren();
+      let calls = trace?.turns.at(-1)?.calls || [];
+      if (!calls.length) pair("调用次数", "0");
+      for (const record of calls)
+        pair(
+          record.role === "primary" ? "主模型" : "备用模型",
+          record.status + " · " + record.ms.toFixed(1) + " ms",
+        );
+      if (x.reference)
+        pair("来源", x.reference.source + " v" + x.reference.version);
+      const payload = calls
+        .find((c) => c.packet)
+        ?.packet?.messages?.at(-1)?.content;
+      $("frame").textContent = payload
+        ? JSON.stringify(JSON.parse(payload), null, 2)
+        : !trace && x.mode && x.mode !== "local"
+          ? "复核记录不可用"
+          : calls.length
+            ? "本轮未记录模拟报文"
+            : "本轮未调用模型";
+      for (const station of x.stations || [])
+        bubble(
+          station.name +
+            " · " +
+            station.distance_km +
+            " km · 余 " +
+            station.open_quota +
+            " 位\n" +
+            station.slots.join("　"),
+        );
+      stopped = !!x.actions?.some((z) => ["end_minor", "handoff"].includes(z));
+    }
+    async function reset() {
+      if (busy) return;
+      stopped = false;
+      lock(true);
+      $("log").replaceChildren();
+      $("input").value = "";
+      try {
+        const [city, version] = $("scope").value.split(" v");
+        reviewer = (await req(api + "/demo/reviewer", {})).access_token;
+        session = await req(base, {
+          city,
+          version: Number(version),
+          fault: $("fault").value,
+        });
+        $("scopeNow").textContent =
+          $("scope").value + " · " + $("fault").selectedOptions[0].text;
+        bubble(session.reply, "", "AI 助手");
+        view(session);
+      } catch (e) {
+        bubble("启动未完成，请重试。", "halt");
+        stopped = true;
+      } finally {
+        lock(false);
+      }
+    }
+    async function send(text) {
+      if (busy || stopped || !text.trim()) return;
+      lock(true);
+      $("input").value = "";
+      try {
+        let endpoint = base + "/" + session.session_id;
+        const x = await req(
+          endpoint + "/messages",
+          { text, request_id: crypto.randomUUID() },
+          { "X-Session-Token": session.session_token },
+        );
+        bubble(
+          x.tag === "private" || x.reply.includes("敏感内容已拦截")
+            ? "[敏感内容已隐藏]"
+            : text,
+          "me",
+        );
+        bubble(x.reply, x.actions.includes("handoff") ? "halt" : "", "AI 助手");
+        const trace = await req(endpoint + "/trace", null, {
+          Authorization: "Bearer " + reviewer,
+        }).catch(() => null);
+        view(x, trace);
+      } catch (e) {
+        bubble("无法确认本轮结果。请新建演示会话。", "halt");
+        stopped = true;
+      } finally {
+        lock(false);
+      }
+    }
+    for (let k of ["quick", "examples"])
+      $(k).onclick = (e) => {
+        if (e.target.tagName === "BUTTON") send(e.target.textContent);
+      };
+    $("reset").onclick = reset;
+    $("scope").onchange = reset;
+    $("fault").onchange = reset;
+    document.querySelector("form").onsubmit = (e) => {
+      e.preventDefault();
+      send($("input").value);
+    };
+    reset();
+  </script>
+</html>

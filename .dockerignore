@@ -1,0 +1,11 @@
+*
+!app/
+!app/*.py
+!app/*.html
+!data/
+!data/*.csv
+!tests/
+!tests/*.py
+!tests/*.jsonl
+!requirements.txt
+**/__pycache__/
