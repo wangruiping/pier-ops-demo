@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+<g font-family="PingFang SC,Microsoft YaHei,system-ui,sans-serif">
+<rect x="0" y="0" width="1200" height="540" fill="#f4f7f6" rx="0"/>
+<rect x="0" y="0" width="1200" height="68" fill="#103432" rx="0"/>
+<rect x="32" y="18" width="32" height="32" fill="#9af1ac" rx="8"/>
+<path d="M38 40l8-16h7l-8 16z M47 45l8-16h6l-8 16z" fill="#143832"/>
+<text x="80" y="42" text-anchor="start" fill="white" font-size="22" font-weight="700">泊岸   PIER</text>
+<text x="248" y="42" text-anchor="start" fill="#acefc0" font-size="17" font-weight="600">运营概览</text>
+<text x="1162" y="42" text-anchor="end" fill="#c9e9df" font-size="16" font-weight="500">合成样本汇总图   /   2026.10.01 – 10.28</text>
+<rect x="28" y="90" width="1144" height="101" fill="#fff" rx="12"/>
+<text x="47" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">进线</text>
+<text x="47" y="163" text-anchor="start" fill="#087d70" font-size="23" font-weight="700">7,086</text>
+<text x="211" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">AI 接待率</text>
+<text x="211" y="163" text-anchor="start" fill="#143835" font-size="23" font-weight="700">92.18%</text>
+<text x="375" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">报名完整率</text>
+<text x="375" y="163" text-anchor="start" fill="#143835" font-size="23" font-weight="700">69.19%</text>
+<text x="539" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">平均首响</text>
+<text x="539" y="163" text-anchor="start" fill="#143835" font-size="23" font-weight="700">1,324.86 ms</text>
+<text x="703" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">预约到面率</text>
+<text x="703" y="163" text-anchor="start" fill="#143835" font-size="23" font-weight="700">72.89%</text>
+<text x="867" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">转人工率</text>
+<text x="867" y="163" text-anchor="start" fill="#143835" font-size="23" font-weight="700">21.85%</text>
+<text x="1031" y="124" text-anchor="start" fill="#54706a" font-size="16" font-weight="500">入职</text>
+<text x="1031" y="163" text-anchor="start" fill="#087d70" font-size="23" font-weight="700">1,111</text>
+<rect x="28" y="211" width="662" height="302" fill="white" rx="12"/>
+<rect x="710" y="211" width="462" height="302" fill="white" rx="12"/>
+<text x="48" y="253" text-anchor="start" fill="#113532" font-size="20" font-weight="700">每日进线与报名</text>
+<text x="731" y="253" text-anchor="start" fill="#113532" font-size="20" font-weight="700">招聘漏斗</text>
+<text x="73" y="470" text-anchor="end" fill="#718780" font-size="13" font-weight="500">0</text>
+<rect x="84" y="466" width="578" height="1" fill="#e0eae6" rx="0"/>
+<text x="73" y="425" text-anchor="end" fill="#718780" font-size="13" font-weight="500">100</text>
+<rect x="84" y="421" width="578" height="1" fill="#e0eae6" rx="0"/>
+<text x="73" y="380" text-anchor="end" fill="#718780" font-size="13" font-weight="500">200</text>
+<rect x="84" y="376" width="578" height="1" fill="#e0eae6" rx="0"/>
+<text x="73" y="335" text-anchor="end" fill="#718780" font-size="13" font-weight="500">300</text>
+<rect x="84" y="331" width="578" height="1" fill="#e0eae6" rx="0"/>
+<text x="73" y="290" text-anchor="end" fill="#718780" font-size="13" font-weight="500">400</text>
+<rect x="84" y="286" width="578" height="1" fill="#e0eae6" rx="0"/>
+<rect x="470" y="240" width="10" height="10" fill="#008878" rx="5"/>
+<text x="486" y="251" text-anchor="start" fill="#4b6563" font-size="14" font-weight="500">进线</text>
+<polyline points="84.0,355.3 105.4,337.3 126.8,394.9 148.2,388.6 169.6,348.1 191.0,357.6 212.4,362.1 233.9,345.4 255.3,364.3 276.7,382.3 298.1,380.1 319.5,362.5 340.9,331.0 362.3,347.2 383.7,340.0 405.1,335.0 426.5,375.1 447.9,377.8 469.3,341.4 490.7,334.1 512.1,352.6 533.6,333.2 555.0,313.0 576.4,362.5 597.8,369.2 619.2,331.9 640.6,322.4 662.0,314.4" stroke="#008878" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<rect x="550" y="240" width="10" height="10" fill="#757ad7" rx="5"/>
+<text x="566" y="251" text-anchor="start" fill="#4b6563" font-size="14" font-weight="500">完成报名</text>
+<polyline points="84.0,389.5 105.4,371.1 126.8,421.0 148.2,414.2 169.6,380.1 191.0,389.5 212.4,399.9 233.9,384.6 255.3,393.1 276.7,407.5 298.1,408.4 319.5,396.2 340.9,375.6 362.3,383.6 383.7,384.6 405.1,376.4 426.5,398.9 447.9,409.3 469.3,383.2 490.7,371.5 512.1,390.4 533.6,368.8 555.0,359.4 576.4,397.6 597.8,397.6 619.2,365.6 640.6,362.9 662.0,361.1" stroke="#757ad7" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="84.0" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-01</text>
+<text x="169.62962962962962" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-05</text>
+<text x="255.25925925925927" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-09</text>
+<text x="340.8888888888889" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-13</text>
+<text x="426.51851851851853" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-17</text>
+<text x="512.1481481481482" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-21</text>
+<text x="597.7777777777778" y="488" text-anchor="middle" fill="#718780" font-size="13" font-weight="500">10-25</text>
+<text x="731" y="294" text-anchor="start" fill="#113532" font-size="16" font-weight="500">进线</text>
+<rect x="825" y="278" width="245" height="18" fill="#edf3ef" rx="5"/>
+<rect x="825" y="278" width="245.0" height="18" fill="#087b6e" rx="5"/>
+<text x="1142" y="294" text-anchor="end" fill="#154139" font-size="18" font-weight="600">7,086</text>
+<text x="731" y="337" text-anchor="start" fill="#113532" font-size="16" font-weight="500">完成报名</text>
+<rect x="825" y="321" width="245" height="18" fill="#edf3ef" rx="5"/>
+<rect x="825" y="321" width="169.5222974880045" height="18" fill="#159889" rx="5"/>
+<text x="1142" y="337" text-anchor="end" fill="#154139" font-size="18" font-weight="600">4,903</text>
+<text x="731" y="380" text-anchor="start" fill="#113532" font-size="16" font-weight="500">有效预约</text>
+<rect x="825" y="364" width="245" height="18" fill="#edf3ef" rx="5"/>
+<rect x="825" y="364" width="106.11134631668078" height="18" fill="#39ac95" rx="5"/>
+<text x="1142" y="380" text-anchor="end" fill="#154139" font-size="18" font-weight="600">3,069</text>
+<text x="731" y="423" text-anchor="start" fill="#113532" font-size="16" font-weight="500">到面</text>
+<rect x="825" y="407" width="245" height="18" fill="#edf3ef" rx="5"/>
+<rect x="825" y="407" width="77.3447643240192" height="18" fill="#5cc5ac" rx="5"/>
+<text x="1142" y="423" text-anchor="end" fill="#154139" font-size="18" font-weight="600">2,237</text>
+<text x="731" y="466" text-anchor="start" fill="#113532" font-size="16" font-weight="500">入职</text>
+<rect x="825" y="450" width="245" height="18" fill="#edf3ef" rx="5"/>
+<rect x="825" y="450" width="38.41306802145075" height="18" fill="#93d9b7" rx="5"/>
+<text x="1142" y="466" text-anchor="end" fill="#154139" font-size="18" font-weight="600">1,111</text>
+</g></svg>

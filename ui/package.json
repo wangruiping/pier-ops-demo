@@ -1,0 +1,1 @@
+{"name":"pier-metrics-demo","private":true,"version":"1.0.0","scripts":{"build":"esbuild main.jsx --bundle --minify --target=es2020 --legal-comments=eof --outfile=dist/app.js"},"dependencies":{"antd":"5.27.6","react":"18.3.1","react-dom":"18.3.1"},"devDependencies":{"esbuild":"0.25.12"}}

@@ -1,0 +1,16 @@
+test_01_seed (__main__.Demo.test_01_seed) ... ok
+test_02_sql (__main__.Demo.test_02_sql) ... ok
+test_03_allowlist (__main__.Demo.test_03_allowlist) ... ok
+test_04_invalid (__main__.Demo.test_04_invalid) ... ok
+test_05_watermark_and_audit (__main__.Demo.test_05_watermark_and_audit) ... ok
+test_06_validations (__main__.Demo.test_06_validations) ... ok
+test_07_review_rollback (__main__.Demo.test_07_review_rollback) ... ok
+test_08_openapi (__main__.Demo.test_08_openapi) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.391s
+
+OK
+Events: 35811 KPIs: {'entries': 7086, 'ai_rate': 92.18, 'completion_rate': 69.19, 'mean_ms': 1324.86, 'p95_ms': 2840, 'attendance_rate': 72.89, 'handoff_rate': 21.85, 'hired': 1111}
+Independent SQL matches 7 scopes × 8 numeric outputs.
+Aggregate-only response allowlist verified for 24 station/channel scopes.
