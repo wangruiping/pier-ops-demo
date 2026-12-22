@@ -22,7 +22,7 @@ curl -fsS -H 'Content-Type: application/json' -H "X-Session-Token: $cap" -d '{"t
 
 ## 评测
 
-运行 `./test.sh`。固定 [548 条 JSONL](../tests/cases.jsonl) 由[独立脚本](../tests/scenarios.py)按种子 5840 生成。脚本不导入应用代码。每次评测先检查固定文件与生成文本逐字一致，再通过 HTTP 执行会话。另有不计入该分母的集成用例。
+运行 `./test.sh`。固定 [548 条 JSONL](../tests/cases.jsonl) 由[独立脚本](../tests/scenarios.py)按种子 5840 生成。脚本不导入应用代码。每次评测先检查固定文件与生成文本逐字一致，再通过 HTTP 执行会话。另有不计入该分母的集成用例和 [24 项独立单元测试](../tests/test_units.py)。后者覆盖出生年月临界值、对话终止、模糊地址、车辆未知、站点同距离排序和不同政策主题的向量区分。
 
 | 类别 | 分母 | 通过条件 |
 | --- | ---: | --- |

@@ -1,6 +1,11 @@
 Synthetic only | Compose V2 | Python 3.12 | PostgreSQL 16 | local model stubs
 
 $ ./test.sh  (empty database)
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK
 PASS 01  OpenAPI, consent, session isolation, error shape and reviewer role
 PASS 02  Six parallel identical writes, bad months, interleaved FAQ, correction and confirmation
 PASS 03  Handoff before any field, after every step and after submission
@@ -13,8 +18,8 @@ PASS 06  Wire equality and no raw aliases, dates, account, test number, email or
 PASS 07  Mock vault needs a reviewer and an allowed purpose
 PASS 08  Transactional outbox with 11 signed local receipts, no duplicate completion
 
-548 fixed conversations · 2684 turns · 5.13 seconds · HTTP on loopback, five workers
-Latency p50=7.33 ms  p95=11.81 ms
+548 fixed conversations · 2684 turns · 6.28 seconds · HTTP on loopback, five workers
+Latency p50=9.01 ms  p95=15.55 ms
 slots          2016/2016  100.00%
 policy          162/162   100.00%
 guard            24/24    100.00%
@@ -42,6 +47,11 @@ $ ./tests/show.sh
 {"birth_ym": "1991-05", "area_text": "北堤街道", "job_type": "fulltime", "has_ebike": true, "start_text": "下周", "experience_text": "无配送经历", "status": "complete"}
 
 $ ./test.sh  (same database)
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK
 PASS 01  OpenAPI, consent, session isolation, error shape and reviewer role
 PASS 02  Six parallel identical writes, bad months, interleaved FAQ, correction and confirmation
 PASS 03  Handoff before any field, after every step and after submission
@@ -54,8 +64,8 @@ PASS 06  Wire equality and no raw aliases, dates, account, test number, email or
 PASS 07  Mock vault needs a reviewer and an allowed purpose
 PASS 08  Transactional outbox with 11 signed local receipts, no duplicate completion
 
-548 fixed conversations · 2684 turns · 5.26 seconds · HTTP on loopback, five workers
-Latency p50=7.51 ms  p95=11.51 ms
+548 fixed conversations · 2684 turns · 6.86 seconds · HTTP on loopback, five workers
+Latency p50=9.28 ms  p95=16.89 ms
 slots          2016/2016  100.00%
 policy          162/162   100.00%
 guard            24/24    100.00%

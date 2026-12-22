@@ -4,7 +4,6 @@ import csv
 import json
 import math
 import re
-import zlib
 from pathlib import Path
 
 WIDTH = 192
@@ -13,15 +12,34 @@ DANGEROUS_CONTENT = r"保证收入|保底|稳赚|一律不招|身份证|银行�
 
 
 def ngrams(text):
-    clean = "".join(re.findall(r"[\u4e00-\u9fff]", text))
-    return {clean[i : i + 2] for i in range(len(clean) - 1)}
+    return {
+        segment[i : i + 2]
+        for segment in re.findall(r"[\u4e00-\u9fff]+", text)
+        for i in range(len(segment) - 1)
+    }
+
+
+def vocabulary():
+    # Assign one coordinate per known bigram. Unseen pairs do not vote for a topic.
+    pairs = set()
+    with Path("data/policy.csv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            pairs.update(ngrams(row["question"] + "、" + row["keywords"]))
+    if len(pairs) >= WIDTH:
+        raise ValueError(
+            "Expand the vector column and width before adding more policy terms"
+        )
+    return {pair: i for i, pair in enumerate(sorted(pairs))}
+
+
+VOCAB = vocabulary()
 
 
 def encode(text):
-    # A compact reproducible character-bigram embedding. No hosted service.
     v = [0] * WIDTH
     for pair in ngrams(text):
-        v[zlib.crc32(pair.encode()) % WIDTH] += 1
+        if pair in VOCAB:
+            v[VOCAB[pair]] = 1
     if not any(v):
         v[-1] = 1
     norm = math.sqrt(sum(x * x for x in v))
